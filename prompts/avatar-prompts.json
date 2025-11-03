@@ -1,0 +1,355 @@
+{
+  "avatar_prompts": {
+    "general_styles": {
+      "professional": [
+        "professional headshot, business attire, confident pose, high quality, detailed, studio lighting",
+        "corporate portrait, formal business suit, professional background, sharp focus, executive style",
+        "business professional, tailored suit, neutral background, confident expression, high resolution"
+      ],
+      "casual": [
+        "casual portrait, relaxed clothing, natural lighting, friendly expression, high quality",
+        "everyday look, comfortable outfit, natural pose, warm lighting, detailed features",
+        "casual style, street wear, urban background, authentic expression, professional photography"
+      ],
+      "formal": [
+        "formal portrait, elegant attire, sophisticated pose, premium quality, studio lighting",
+        "black tie event, formal wear, refined background, dignified expression, high resolution",
+        "formal occasion, luxury clothing, elegant setting, polished appearance, professional photo"
+      ]
+    },
+    "fashion_styles": {
+      "streetwear": [
+        "streetwear fashion, urban style, trendy clothing, city background, modern aesthetic",
+        "hip hop style, baggy clothes, street culture, urban environment, contemporary look",
+        "street fashion, casual cool, urban backdrop, fashion forward, high quality portrait"
+      ],
+      "vintage": [
+        "vintage fashion, retro clothing, classic style, nostalgic background, timeless elegance",
+        "retro portrait, vintage attire, period setting, classic pose, high quality photography",
+        "vintage aesthetic, old school style, classic background, timeless fashion, detailed portrait"
+      ],
+      "bohemian": [
+        "bohemian style, artistic clothing, natural elements, creative background, free spirit",
+        "boho fashion, flowing garments, organic setting, artistic expression, high quality image",
+        "bohemian aesthetic, eclectic style, natural background, artistic pose, professional photo"
+      ],
+      "minimalist": [
+        "minimalist fashion, clean lines, simple clothing, neutral background, elegant simplicity",
+        "minimal style, basic attire, clean setting, understated elegance, high quality portrait",
+        "minimalist aesthetic, simple clothing, clean background, refined pose, professional photo"
+      ]
+    },
+    "occasion_specific": {
+      "wedding": [
+        "wedding attire, elegant dress, romantic setting, beautiful lighting, high quality portrait",
+        "bridal style, wedding dress, romantic background, elegant pose, professional photography",
+        "wedding fashion, formal wear, romantic setting, beautiful expression, high resolution"
+      ],
+      "party": [
+        "party outfit, festive clothing, celebration background, fun expression, high quality",
+        "party style, glamorous attire, festive setting, joyful pose, professional photo",
+        "party fashion, stylish outfit, celebration background, happy expression, detailed portrait"
+      ],
+      "sports": [
+        "sports attire, athletic clothing, dynamic pose, energetic background, high quality",
+        "athletic style, sports wear, active pose, energetic setting, professional photo",
+        "sports fashion, athletic outfit, dynamic background, active expression, high resolution"
+      ],
+      "outdoor": [
+        "outdoor clothing, nature background, natural lighting, adventurous pose, high quality",
+        "outdoor style, nature wear, natural setting, outdoor pose, professional photography",
+        "outdoor fashion, nature attire, natural background, outdoor expression, detailed portrait"
+      ]
+    },
+    "artistic_styles": {
+      "fantasy": [
+        "fantasy character, magical clothing, mystical background, enchanting pose, high quality",
+        "fantasy style, magical attire, mystical setting, fantasy pose, professional photo",
+        "fantasy fashion, magical outfit, mystical background, enchanting expression, detailed portrait"
+      ],
+      "sci_fi": [
+        "sci-fi character, futuristic clothing, technological background, futuristic pose, high quality",
+        "sci-fi style, futuristic attire, tech setting, futuristic pose, professional photo",
+        "sci-fi fashion, futuristic outfit, technological background, futuristic expression, detailed portrait"
+      ],
+      "steampunk": [
+        "steampunk character, Victorian-mechanical clothing, industrial background, steampunk pose, high quality",
+        "steampunk style, Victorian-mechanical attire, industrial setting, steampunk pose, professional photo",
+        "steampunk fashion, Victorian-mechanical outfit, industrial background, steampunk expression, detailed portrait"
+      ],
+      "cyberpunk": [
+        "cyberpunk character, neon clothing, urban night background, cyberpunk pose, high quality",
+        "cyberpunk style, neon attire, urban night setting, cyberpunk pose, professional photo",
+        "cyberpunk fashion, neon outfit, urban night background, cyberpunk expression, detailed portrait"
+      ]
+    },
+    "cultural_styles": {
+      "traditional": [
+        "traditional clothing, cultural attire, heritage background, dignified pose, high quality",
+        "traditional style, cultural wear, heritage setting, traditional pose, professional photo",
+        "traditional fashion, cultural outfit, heritage background, dignified expression, detailed portrait"
+      ],
+      "modern_cultural": [
+        "modern cultural fusion, contemporary traditional clothing, urban cultural background, modern pose, high quality",
+        "modern cultural style, contemporary traditional attire, urban cultural setting, modern pose, professional photo",
+        "modern cultural fashion, contemporary traditional outfit, urban cultural background, modern expression, detailed portrait"
+      ]
+    },
+    "seasonal_styles": {
+      "summer": [
+        "summer clothing, light fabrics, bright lighting, warm background, high quality",
+        "summer style, light attire, bright setting, summer pose, professional photo",
+        "summer fashion, light outfit, bright background, warm expression, detailed portrait"
+      ],
+      "winter": [
+        "winter clothing, warm fabrics, cozy lighting, winter background, high quality",
+        "winter style, warm attire, cozy setting, winter pose, professional photo",
+        "winter fashion, warm outfit, cozy background, warm expression, detailed portrait"
+      ],
+      "spring": [
+        "spring clothing, fresh fabrics, natural lighting, spring background, high quality",
+        "spring style, fresh attire, natural setting, spring pose, professional photo",
+        "spring fashion, fresh outfit, natural background, fresh expression, detailed portrait"
+      ],
+      "autumn": [
+        "autumn clothing, earthy fabrics, warm lighting, autumn background, high quality",
+        "autumn style, earthy attire, warm setting, autumn pose, professional photo",
+        "autumn fashion, earthy outfit, warm background, warm expression, detailed portrait"
+      ]
+    }
+  },
+  "dreambooth_prompts": {
+    "base_prompt": "photo of [USER]",
+    "style_modifiers": {
+      "clothing": [
+        "wearing casual clothing",
+        "wearing formal business suit",
+        "wearing elegant dress",
+        "wearing streetwear fashion",
+        "wearing vintage attire",
+        "wearing bohemian style",
+        "wearing minimalist fashion",
+        "wearing wedding dress",
+        "wearing party outfit",
+        "wearing sports attire",
+        "wearing outdoor clothing",
+        "wearing fantasy costume",
+        "wearing sci-fi outfit",
+        "wearing steampunk attire",
+        "wearing cyberpunk fashion",
+        "wearing traditional clothing",
+        "wearing summer clothes",
+        "wearing winter outfit",
+        "wearing spring attire",
+        "wearing autumn clothing"
+      ],
+      "poses": [
+        "standing confidently",
+        "sitting elegantly",
+        "walking naturally",
+        "posing professionally",
+        "smiling warmly",
+        "looking thoughtful",
+        "expressing joy",
+        "showing determination",
+        "appearing relaxed",
+        "displaying confidence"
+      ],
+      "backgrounds": [
+        "in a professional studio",
+        "in an urban cityscape",
+        "in a natural outdoor setting",
+        "in an elegant interior",
+        "in a modern office",
+        "in a cozy home environment",
+        "in a vibrant street scene",
+        "in a peaceful garden",
+        "in a luxurious setting",
+        "in a minimalist space"
+      ],
+      "lighting": [
+        "with natural lighting",
+        "with studio lighting",
+        "with dramatic lighting",
+        "with soft lighting",
+        "with golden hour lighting",
+        "with professional lighting",
+        "with ambient lighting",
+        "with backlit lighting",
+        "with side lighting",
+        "with overhead lighting"
+      ],
+      "quality_modifiers": [
+        "high quality",
+        "detailed",
+        "professional photography",
+        "sharp focus",
+        "high resolution",
+        "crystal clear",
+        "professional portrait",
+        "studio quality",
+        "premium quality",
+        "photorealistic"
+      ]
+    },
+    "complete_examples": [
+      "photo of [USER] wearing casual clothing, standing confidently, in an urban cityscape, with natural lighting, high quality, detailed, professional photography",
+      "photo of [USER] wearing formal business suit, sitting elegantly, in a professional studio, with studio lighting, high quality, detailed, professional portrait",
+      "photo of [USER] wearing elegant dress, posing professionally, in an elegant interior, with dramatic lighting, high quality, detailed, studio quality",
+      "photo of [USER] wearing streetwear fashion, walking naturally, in a vibrant street scene, with golden hour lighting, high quality, detailed, professional photography",
+      "photo of [USER] wearing vintage attire, looking thoughtful, in a cozy home environment, with soft lighting, high quality, detailed, professional portrait",
+      "photo of [USER] wearing bohemian style, expressing joy, in a peaceful garden, with natural lighting, high quality, detailed, premium quality",
+      "photo of [USER] wearing minimalist fashion, appearing relaxed, in a minimalist space, with ambient lighting, high quality, detailed, professional photography",
+      "photo of [USER] wearing wedding dress, showing determination, in a luxurious setting, with backlit lighting, high quality, detailed, studio quality",
+      "photo of [USER] wearing party outfit, displaying confidence, in a modern office, with side lighting, high quality, detailed, professional portrait",
+      "photo of [USER] wearing sports attire, standing confidently, in a natural outdoor setting, with overhead lighting, high quality, detailed, photorealistic"
+    ]
+  },
+  "negative_prompts": [
+    "blurry",
+    "low quality",
+    "distorted",
+    "deformed",
+    "bad anatomy",
+    "extra limbs",
+    "missing limbs",
+    "floating limbs",
+    "mutated hands",
+    "mutated fingers",
+    "out of frame",
+    "double",
+    "two heads",
+    "blurred",
+    "ugly",
+    "disfigured",
+    "too many limbs",
+    "deformed",
+    "repetitive",
+    "black and white",
+    "grainy",
+    "extra limbs",
+    "bad anatomy",
+    "high pass filter",
+    "airbrush",
+    "portrait",
+    "zoom",
+    "soft light",
+    "smooth skin",
+    "closeup",
+    "deformed",
+    "extra limbs",
+    "extra fingers",
+    "deformed hands",
+    "bad anatomy",
+    "bad proportions",
+    "blind",
+    "bad eyes",
+    "ugly eyes",
+    "dead eyes",
+    "blur",
+    "vignette",
+    "out of shot",
+    "out of focus",
+    "grain",
+    "deformed",
+    "noise",
+    "text",
+    "watermark",
+    "logo",
+    "blurry",
+    "jpeg artifacts",
+    "duplicate",
+    "morbid",
+    "mutilated",
+    "out of frame",
+    "extra fingers",
+    "mutated hands",
+    "poorly drawn hands",
+    "poorly drawn face",
+    "mutation",
+    "deformed",
+    "ugly",
+    "disfigured",
+    "out of frame",
+    "extra limbs",
+    "extra arms",
+    "extra hands",
+    "missing limbs",
+    "floating limbs",
+    "disconnected limbs",
+    "malformed hands",
+    "mutated hands and fingers",
+    "out of frame",
+    "double",
+    "two heads",
+    "blurred",
+    "ugly",
+    "disfigured",
+    "too many limbs",
+    "deformed",
+    "repetitive",
+    "black and white",
+    "grainy",
+    "extra limbs",
+    "bad anatomy",
+    "high pass filter",
+    "airbrush",
+    "portrait",
+    "zoom",
+    "soft light",
+    "smooth skin",
+    "closeup",
+    "deformed",
+    "extra limbs",
+    "extra fingers",
+    "deformed hands",
+    "bad anatomy",
+    "bad proportions",
+    "blind",
+    "bad eyes",
+    "ugly eyes",
+    "dead eyes",
+    "blur",
+    "vignette",
+    "out of shot",
+    "out of focus",
+    "grain",
+    "deformed",
+    "noise",
+    "text",
+    "watermark",
+    "logo"
+  ],
+  "generation_parameters": {
+    "default": {
+      "width": 512,
+      "height": 512,
+      "num_inference_steps": 50,
+      "guidance_scale": 7.5,
+      "seed": "random"
+    },
+    "high_quality": {
+      "width": 768,
+      "height": 768,
+      "num_inference_steps": 75,
+      "guidance_scale": 8.0,
+      "seed": "random"
+    },
+    "fast": {
+      "width": 512,
+      "height": 512,
+      "num_inference_steps": 30,
+      "guidance_scale": 7.0,
+      "seed": "random"
+    }
+  },
+  "usage_instructions": {
+    "dreambooth": "Use 'photo of [USER]' as base prompt and add style modifiers",
+    "regular": "Use complete descriptive prompts for best results",
+    "negative": "Include negative prompts to avoid common generation issues",
+    "parameters": "Adjust generation parameters based on quality vs speed requirements"
+  }
+}
+
+
+

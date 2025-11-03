@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Test - Virtual Try-On</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .camera-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .camera-video {
+            width: 400px;
+            height: 300px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background-color: #000;
+            display: block;
+            margin: 20px auto;
+        }
+        .camera-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .start-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .start-btn:hover {
+            background-color: #0056b3;
+        }
+        .take-photo-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .take-photo-btn:hover {
+            background-color: #218838;
+        }
+        .stop-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .stop-btn:hover {
+            background-color: #c82333;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            background-color: #e9ecef;
+        }
+        .photo-preview {
+            max-width: 400px;
+            max-height: 300px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            margin: 20px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Camera Test - Virtual Try-On</h1>
+    
+    <div class="camera-container">
+        <h2>Test Kamera</h2>
+        
+        <div class="status" id="status">Klik "Mulai Kamera" untuk memulai</div>
+        
+        <video id="video" class="camera-video" autoplay playsinline muted></video>
+        
+        <div class="camera-controls">
+            <button id="startBtn" class="button start-btn">📹 Mulai Kamera</button>
+            <button id="takePhotoBtn" class="button take-photo-btn" style="display: none;">📷 Ambil Foto</button>
+            <button id="stopBtn" class="button stop-btn" style="display: none;">❌ Stop Kamera</button>
+        </div>
+        
+        <div id="photoPreview" style="display: none;">
+            <h3>Hasil Foto:</h3>
+            <img id="photoImg" class="photo-preview" alt="Photo preview">
+        </div>
+    </div>
+
+    <script>
+        let stream = null;
+        const video = document.getElementById('video');
+        const startBtn = document.getElementById('startBtn');
+        const takePhotoBtn = document.getElementById('takePhotoBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const status = document.getElementById('status');
+        const photoPreview = document.getElementById('photoPreview');
+        const photoImg = document.getElementById('photoImg');
+
+        // Create hidden canvas for photo capture
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        startBtn.addEventListener('click', async () => {
+            try {
+                console.log('Starting camera...');
+                status.textContent = '⏳ Memulai kamera...';
+                
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user',
+                        width: { ideal: 400, min: 320, max: 1280 },
+                        height: { ideal: 300, min: 240, max: 720 }
+                    }
+                });
+                
+                console.log('Camera stream obtained:', stream);
+                video.srcObject = stream;
+                
+                video.onloadedmetadata = () => {
+                    console.log('Video metadata loaded');
+                    video.play().then(() => {
+                        console.log('Video playing successfully');
+                        status.textContent = '📹 Kamera aktif - Posisikan wajah dalam frame';
+                        startBtn.style.display = 'none';
+                        takePhotoBtn.style.display = 'inline-block';
+                        stopBtn.style.display = 'inline-block';
+                    }).catch(e => {
+                        console.error('Error playing video:', e);
+                        status.textContent = '❌ Error memulai video';
+                    });
+                };
+                
+            } catch (error) {
+                console.error('Error accessing camera:', error);
+                status.textContent = '❌ Error: ' + error.message;
+            }
+        });
+
+        takePhotoBtn.addEventListener('click', () => {
+            if (stream && video.videoWidth > 0) {
+                console.log('Taking photo...');
+                
+                // Set canvas size to match video dimensions
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                
+                // Draw video frame to canvas
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                
+                // Convert canvas to data URL
+                const photoDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                
+                // Display photo
+                photoImg.src = photoDataUrl;
+                photoPreview.style.display = 'block';
+                
+                status.textContent = '✅ Foto berhasil diambil!';
+                console.log('Photo captured successfully');
+            } else {
+                status.textContent = '❌ Kamera belum siap';
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            if (stream) {
+                console.log('Stopping camera...');
+                stream.getTracks().forEach(track => {
+                    track.stop();
+                    console.log('Stopped track:', track.kind);
+                });
+                stream = null;
+                
+                video.srcObject = null;
+                status.textContent = '🛑 Kamera dihentikan';
+                startBtn.style.display = 'inline-block';
+                takePhotoBtn.style.display = 'none';
+                stopBtn.style.display = 'none';
+                photoPreview.style.display = 'none';
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html>
+
+
